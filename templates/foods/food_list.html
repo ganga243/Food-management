@@ -1,0 +1,99 @@
+
+{% extends 'foods/index.html' %}
+
+{% block title %}Food List{% endblock %}
+
+{% block content %}
+
+<h1>  Food Collection</h1>
+
+<a href="{% url 'book_create' %}" class="button add">
+    + Add New Food
+</a>
+
+<form method="GET" style="display:flex; gap:15px; margin-top:25px; flex-wrap:wrap;">
+
+    <input
+        type="text"
+        name="title"
+        placeholder="Search food title..."
+        value="{{ request.GET.title }}"
+        style="flex:2; min-width:180px;"
+    >
+
+    <select name="food" style="flex:1; min-width:150px;">
+        <option value="">All food</option>
+        <option value="Food name" {% if request.GET.genre == 'Food name' %}selected{% endif %}>food name</option>
+        <option value="category" {% if request.GET.genre == 'category' %}selected{% endif %}>catergory</option>
+        <option value="description" {% if request.GET.genre == 'description' %}selected{% endif %}>description</option>
+        <option value="price" {% if request.GET.genre == 'price' %}selected{% endif %}>food type</option>
+    </select>
+
+    <button type="submit" class="button add">Search</button>
+
+    <a href="{% url 'food_list' %}" class="btn edit">Reset</a>
+
+</form>
+
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Food name</th>
+            <th>category</th>
+            <th>category</th>
+            <th>category</th>
+            <th>category</th>
+            <th>availability</th>
+            
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for foods in foods %}
+
+        <tr>
+            <td>{{ food.title }}</td>
+
+            <td>{{ food.type }}</td>
+
+            <td>{{ food.category  }}</td>
+
+            <td>{{ food.description }}</td>
+
+            <td>₹{{ food.price }}</td>
+
+            <td>
+                {% if food.availability %}
+                    <span style="color:green;">Available</span>
+                {% else %}
+                    <span style="color:red;">Not Available</span>
+                {% endif %}
+            </td>
+
+            <td>
+                <a href="{% url 'food_detail' food.pk %}" class="button view">View</a>
+
+                <a href="{% url 'food_update' food.pk %}" class="button edit">Edit</a>
+
+                <a href="{% url 'food_delete' food.pk %}" class="button delete">Delete</a>
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="7" style="text-align:center; padding:30px;">
+                No food Found!
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

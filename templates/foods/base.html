@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %} Food Management {% endblock %}</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: white
+            color(srgb red green blue);
+        }
+
+        nav {
+            background: blueviolet;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            color:wheat;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: rgb(246, 218, 167)
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+            min-height: 70vh;
+        }
+
+        h1 {
+            color: rgb(114, 26, 26);
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 3px;
+        }
+
+        .add {
+            background: rgb(130, 42, 42);
+            color: white;
+        }
+
+        .view {
+            background: rgb(59, 134, 59)
+            color(srgb red green blue)
+        }
+
+        .edit {
+            background: yellowgreen;
+            color: white;
+        }
+
+        .delete {
+            background: rgb(208, 89, 89);
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 25px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid white;
+        }
+
+        th {
+            background: rgb(201, 114, 128);
+            color: white;
+        }
+
+        tr:hover {
+            background: whitesmoke;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 18px;
+            border: 1px solid rgb(219, 201, 201);
+            border-radius: 6px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            box-shadow: 0 3px 12px white;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 20px;
+            background: green;
+            color: green;
+            border-radius: 6px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: gray;
+        }
+
+        @media(max-width: 768px) {
+            .container {
+                width: 95%;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2> re</h2>
+
+        <div>
+            <a href="{% url 'food_list' %}">Home</a>
+            <a href="{% url 'food_create' %}">Add Food</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+    <footer>
+        Restaurant Management System </footer>
+
+</body>
+</html>
